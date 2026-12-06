@@ -5,8 +5,6 @@
 ; (no CMP / conditional jumps / MUL / DIV / shifts / XOR)
 ; =====================================================================
 INCLUDE Irvine32.inc
-; If your instructor's starter project has COAOutput.inc, you may also
-; add:  INCLUDE COAOutput.inc   (this file only needs Irvine32)
 
 .data
 ; ---------------- INPUT (change these to run T01..T08) ----------------
