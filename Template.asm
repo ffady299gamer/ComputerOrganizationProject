@@ -1,9 +1,3 @@
-; =====================================================================
-; MASM-P01 : Sensor Calibration and Deviation Analyzer
-; COA Fall 2026 - 32-bit x86, MASM, Irvine32
-; Allowed instructions only: MOV, MOVSX, ADD, SUB, INC, LOOP, NOP, CALL
-; (no CMP / conditional jumps / MUL / DIV / shifts / XOR)
-; =====================================================================
 INCLUDE Irvine32.inc
 
 .data
@@ -26,18 +20,14 @@ spaceStr     BYTE " ",0
 
 .code
 main PROC
-    ; -------------------------------------------------------------
-    ; Stage 1: Initialize registers
-    ; -------------------------------------------------------------
+
     movsx ebx, correction        ; EBX = correction, sign-extended to 32 bits
     movsx edx, referenceValue    ; EDX = reference,  sign-extended to 32 bits
     mov   edi, 0                 ; EDI = running total (accumulator) = 0
     mov   esi, 0                 ; ESI = index of current reading (0..3)
     mov   ecx, 4                 ; ECX = loop counter = 4 readings
 
-    ; -------------------------------------------------------------
-    ; Stage 2: Core calculation (fixed-count loop, 4 iterations)
-    ; -------------------------------------------------------------
+
 calcLoop:
     movsx eax, rawReadings[esi]          ; EAX = r(i) sign-extended (8 -> 32 bit)
     add   eax, ebx                       ; EAX = c(i) = r(i) + correction
@@ -48,17 +38,12 @@ calcLoop:
     inc   esi                            ; next reading
     loop  calcLoop                       ; ECX = ECX - 1 ; jump if ECX != 0
 
-    ; -------------------------------------------------------------
-    ; Stage 3: Complete result storage
-    ; -------------------------------------------------------------
+
     mov   totalDeviation, edi            ; store the sum in memory
 
 resultsReady:                            ; <-- put your debugger breakpoint here
     nop
 
-    ; -------------------------------------------------------------
-    ; Stage 4: Display computed results
-    ; -------------------------------------------------------------
     mov   edx, OFFSET msgTitle
     call  WriteString
     call  Crlf
